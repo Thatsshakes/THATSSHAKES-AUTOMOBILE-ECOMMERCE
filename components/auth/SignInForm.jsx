@@ -84,7 +84,7 @@ export default function SignInForm({ onSwitch }) {
           onClick={onSwitch}
           className="text-orange-500 cursor-pointer hover:text-orange-700 active:text-black hover:underline font-medium"
         >
-          Create one
+          Create one/Sign up
         </button>
       </p>
     </form>

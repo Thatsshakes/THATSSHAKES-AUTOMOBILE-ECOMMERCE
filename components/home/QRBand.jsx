@@ -4,7 +4,7 @@ import { QRCodeSVG } from "qrcode.react";
 
 export default function QRBand() {
   return (
-    <section className="bg-orange-500 text-white">
+    <section className="bg-gradient-to-br from-orange-500 via-gray-500 to-orange-500 text-black">
       <div className="max-w-7xl mx-auto px-4 lg:px-6 py-12 md:py-16">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           

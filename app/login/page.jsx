@@ -114,7 +114,7 @@ export default function LoginPage() {
             />
             {[
               ["signin", "Sign in"],
-              ["signup", "Create account"],
+              ["signup", "Create account/Sign up"],
             ].map(([key, label]) => (
               <button
                 key={key}
