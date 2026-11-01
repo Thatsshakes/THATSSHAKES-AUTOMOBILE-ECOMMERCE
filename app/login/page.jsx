@@ -1,131 +1,143 @@
-// app/login/page.js
+/*Login Page Combine from components auth*/
 "use client";
 
-import { useState } from "react";
-import { RiMailLine, RiLockLine, RiArrowRightLine } from "react-icons/ri";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { RiCheckLine } from "react-icons/ri";
+import SignInForm from "../../components/auth/SignInForm";
+import SignUpForm from "../../components/auth/SignUpForm";
+
+const COPY = {
+  signin: {
+    headline: "Your garage, your parts, one scan away.",
+    perks: [
+      "Save your vehicles for instant fitment",
+      "Track every order in one place",
+      "Reorder any part with a QR scan",
+    ],
+    title: "Welcome back",
+    sub: "Sign in to track orders and save vehicles.",
+  },
+  signup: {
+    headline: "Join in seconds. Get the right part first time.",
+    perks: [
+      "Save vehicles and addresses once",
+      "Faster checkout on every order",
+      "Print and scan QR labels for your stock",
+    ],
+    title: "Create your account",
+    sub: "It takes less than a minute.",
+  },
+};
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [mode, setMode] = useState("signin");
+  const rootRef = useRef(null);
+  const isSignup = mode === "signup";
+  const copy = COPY[mode];
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log({ email, password });
-    alert("Login submitted (connect to backend later)");
+  // Play the entrance animation every time the mode changes
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".left-anim",
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out" }
+      );
+      gsap.fromTo(
+        ".anim-in",
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, stagger: 0.06, ease: "power3.out" }
+      );
+    }, rootRef);
+    return () => ctx.revert();
+  }, [mode]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowRight") setMode("signup");
+    if (e.key === "ArrowLeft") setMode("signin");
   };
 
   return (
-    <div className="min-h-screen grid md:grid-cols-5">
-      
-      {/* Left Panel - smaller */}
+    <div ref={rootRef} className="min-h-screen grid md:grid-cols-5">
+      {/* Left Panel */}
       <div className="hidden md:flex md:col-span-2 bg-[#0f172a] text-white p-12 flex-col justify-between">
         <div>
           <div className="lg:col-span-4">
-            <img 
-              src="/images/thatsshakes_express_logo_real.png" 
-              alt="THATSSHAKES EXPRESS" 
+            <img
+              src="/images/thatsshakes_express_logo_real.png"
+              alt="THATSSHAKES EXPRESS"
               className="h-30 w-auto mb-5 object-contain"
             />
           </div>
 
-          <h2 className="text-4xl font-bold leading-tight mb-6">
-            Your garage, your parts, <br /> one scan away.
+          <h2 className="left-anim text-4xl font-bold leading-tight mb-6">
+            {copy.headline}
           </h2>
 
           <ul className="space-y-3 text-gray-300">
-            <li className="flex items-center gap-2">
-              <span className="text-orange-500">✓</span>
-              Save your vehicles for instant fitment
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="text-orange-500">✓</span>
-              Track every order in one place
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="text-orange-500">✓</span>
-              Reorder any part with a QR scan
-            </li>
+            {copy.perks.map((perk) => (
+              <li key={perk} className="left-anim flex items-center gap-2">
+                <RiCheckLine className="text-orange-500 w-5 h-5 shrink-0" />
+                {perk}
+              </li>
+            ))}
           </ul>
         </div>
 
-        <p className="text-xs text-gray-400">© {new Date().getFullYear()} THATSSHAKES EXPRESS</p>
+        <p className="text-xs text-gray-400">
+          © {new Date().getFullYear()} THATSSHAKES EXPRESS
+        </p>
       </div>
 
-      {/* Right Panel - larger */}
+      {/* Right Panel */}
       <div className="md:col-span-3 flex items-center justify-center p-6 md:p-12 bg-gradient-to-br from-orange-200 via-white to-orange-200">
         <div className="w-full max-w-md">
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
-            <p className="text-gray-500 text-sm mt-1">Sign in to track orders and save vehicles.</p>
+          <div className="anim-in mb-8">
+            <h1 className="text-2xl font-bold text-gray-900">{copy.title}</h1>
+            <p className="text-gray-500 text-sm mt-1">{copy.sub}</p>
           </div>
 
-          {/* Tabs */}
-          <div className="flex bg-gray-100 rounded-lg p-1 mb-6">
-            <button className="flex-1 py-2 text-sm font-medium cursor-pointer bg-white rounded-md shadow-sm">
-              Sign in
-            </button>
-            <button className="flex-1 py-2 text-sm font-medium cursor-pointer text-gray-500">
-              Create account
-            </button>
+          {/* Tabs with sliding pill */}
+          <div
+            role="tablist"
+            aria-label="Account access"
+            onKeyDown={handleKeyDown}
+            className="relative flex bg-gray-100 rounded-lg p-1 mb-6"
+          >
+            <span
+              aria-hidden
+              className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-md bg-white shadow-sm transition-transform duration-300 ease-out ${
+                isSignup ? "translate-x-full" : "translate-x-0"
+              }`}
+            />
+            {[
+              ["signin", "Sign in"],
+              ["signup", "Create account"],
+            ].map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={mode === key}
+                tabIndex={mode === key ? 0 : -1}
+                onClick={() => setMode(key)}
+                className={`relative z-10 flex-1 py-2 text-sm font-medium cursor-pointer transition-colors duration-300 ${
+                  mode === key ? "text-gray-900" : "text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
-              <div className="relative">
-                <RiMailLine className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-orange-500"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
-              <div className="relative">
-                <RiLockLine className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-orange-500"
-                />
-              </div>
-            </div>
-
-            <div className="text-right">
-              <a href="#" className="text-sm text-orange-500 hover:text-orange-700 active:text-black hover:underline">Forgot password?</a>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full cursor-pointer bg-orange-400 hover:bg-orange-600 active:bg-black text-white font-medium py-3 rounded-lg flex items-center justify-center gap-2 transition-colors"
-            >
-              Sign in
-              <RiArrowRightLine className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              className="w-full cursor-pointer bg-orange-400 hover:bg-orange-600 active:bg-black border text-white font-medium py-3 rounded-lg transition-colors"
-            >
-              Continue with Google
-            </button>
-
-            <p className="text-center text-sm text-gray-500 mt-6">
-              Don’t have an account?{" "}
-              <a href="/register" className="text-orange-500 cursor-pointer hover:text-orange-700 active:text-black hover:underline font-medium">
-              Create one
-              </a>
-            </p>
-          </form>
+          {/* The two separate forms plug in here */}
+          {isSignup ? (
+            <SignUpForm onSwitch={() => setMode("signin")} />
+          ) : (
+            <SignInForm onSwitch={() => setMode("signup")} />
+          )}
         </div>
       </div>
     </div>
