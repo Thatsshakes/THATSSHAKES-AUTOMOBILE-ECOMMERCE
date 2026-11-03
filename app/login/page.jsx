@@ -3,9 +3,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { Lottie } from "lottie-react";
 import { RiCheckLine } from "react-icons/ri";
 import SignInForm from "../../components/auth/SignInForm";
 import SignUpForm from "../../components/auth/SignUpForm";
+import deliveryAnimation from "@/public/animations/delivery.json"
 
 const COPY = {
   signin: {
@@ -92,8 +94,26 @@ export default function LoginPage() {
       </div>
 
       {/* Right Panel */}
-      <div className="md:col-span-3 flex items-center justify-center p-6 md:p-12 bg-gradient-to-br from-orange-200 via-white to-orange-200">
-        <div className="w-full max-w-md">
+      <div className="relative overflow-hidden md:col-span-3 flex items-center justify-center p-6 md:p-12 bg-gradient-to-br from-orange-200 via-white to-orange-200">
+
+        {/* Animation fills the whole right panel, behind everything */}
+        <div
+          className="absolute inset-0 z-0 flex items-center justify-center opacity-40 pointer-events-none"
+          aria-hidden="true"
+        >
+          {/* scale-125 zooms it so it covers the edges; change to scale-100 for no zoom */}
+          <div className="w-full h-full scale-125">
+            <Lottie
+              src={deliveryAnimation}
+              autoplay
+              loop
+              style={{ width: "100%", height: "100%" }}
+            />
+          </div>
+        </div>
+
+        {/* Form sits on top of the animation */}
+        <div className="relative z-10 w-full max-w-md rounded-2xl bg-white/80 backdrop-blur-sm p-6 md:p-8 shadow-lg">
           <div className="anim-in mb-8">
             <h1 className="text-2xl font-bold text-gray-900">{copy.title}</h1>
             <p className="text-gray-500 text-sm mt-1">{copy.sub}</p>
