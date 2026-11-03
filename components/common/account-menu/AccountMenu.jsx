@@ -51,7 +51,7 @@ export default function AccountMenu() {
 
       <div
         role="menu"
-        className={`absolute right-0 mt-2 w-56 rounded-lg border border-gray-200 bg-white shadow-lg z-50 origin-top-right transition duration-150 ${
+        className={`absolute right-0 mt-2 w-56 rounded-lg border border-orange-100 bg-white shadow-lg z-50 origin-top-right transition duration-150 ${
           open
             ? "opacity-100 scale-100 pointer-events-auto"
             : "opacity-0 scale-95 pointer-events-none"

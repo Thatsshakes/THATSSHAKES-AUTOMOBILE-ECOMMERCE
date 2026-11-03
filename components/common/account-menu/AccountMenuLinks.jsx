@@ -10,9 +10,9 @@ export default function AccountMenuLinks({ onNavigate }) {
           href={href}
           role="menuitem"
           onClick={onNavigate}
-          className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 hover:bg-gray-100 transition-colors"
+          className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 active:text-orange-500 hover:bg-orange-50 transition-colors"
         >
-          <Icon className="w-5 h-5 text-gray-700" />
+          <Icon className="w-5 h-5" />
           {label}
         </Link>
       ))}

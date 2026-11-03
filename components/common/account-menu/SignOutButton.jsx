@@ -14,12 +14,12 @@ export default function SignOutButton({ onDone }) {
   };
 
   return (
-    <div className="border-t border-gray-200">
+    <div className="border-t border-orange-100">
       <button
         type="button"
         role="menuitem"
         onClick={handleSignOut}
-        className="w-full py-3 text-sm font-semibold text-orange-500 hover:bg-orange-50 cursor-pointer transition-colors"
+        className="w-full py-3 text-sm font-semibold text-orange-400 active:text-black hover:bg-orange-50 cursor-pointer transition-colors"
       >
         Logout
       </button>
