@@ -16,7 +16,7 @@ export default function FilterSidebar({
   onClear,
 }) {
   return (
-    <aside aria-label="Filters" className="space-y-6 rounded-2xl border border-gray-200 bg-white p-5">
+    <aside aria-label="Filters" className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
       {/* My vehicle */}
       <div>
         <label htmlFor="vehicle" className="mb-2 block text-sm font-semibold text-gray-900">
