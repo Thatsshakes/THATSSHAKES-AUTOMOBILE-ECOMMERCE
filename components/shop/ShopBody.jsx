@@ -70,7 +70,7 @@ export default function ShopBody() {
 
   return (
     <section ref={topRef} className="bg-[#F4F5F7]">
-      <div className="mx-auto max-w-7xl px-4 py-8 lg:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-8 pb-24 lg:px-6">
         <ShopHeading title="Brake parts" count={filtered.length} />
 
         <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
