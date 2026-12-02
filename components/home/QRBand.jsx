@@ -1,4 +1,4 @@
-"use client";
+"use client";                          /*remember you still need a live QRcode generation for financial transactions*/ 
 
 import { QRCodeSVG } from "qrcode.react";
 
