@@ -8,7 +8,7 @@ export const VEHICLES = [
   "2018 Lexus RX 350",
 ];
 
-// SAMPLE DATA: replace with real products (from your database later)
+// SAMPLE DATA: i need to work on this thoroughly next and replace with my real products and exact prices (from my database later)
 export const PARTS = [
   { id: 1, brand: "Brembo", name: "Front brake pad set", partNumber: "BP-2041", price: 68500, stock: "In stock" },
   { id: 2, brand: "Bosch", name: "Oil filter", partNumber: "OF-1182", price: 12500, stock: "In stock" },
