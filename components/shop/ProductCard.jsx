@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiPackage, FiShoppingCart } from "react-icons/fi";
+import { FiShoppingCart } from "react-icons/fi";
 import { formatNaira } from "@/lib/formatPrice";
 
 const STOCK_STYLES = {
@@ -12,42 +12,61 @@ export default function ProductCard({ part, onAdd }) {
   const out = part.stock === "Out of stock";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      {/* Image area (swap for a real <Image /> later) */}
-      <Link
-        href={`/p/${part.partNumber}`}
-        className="flex h-44 items-center justify-center bg-gray-100"
-        aria-label={`View ${part.name}`}
-      >
-        <FiPackage className="h-12 w-12 text-gray-300 transition-transform duration-200 group-hover:scale-110" />
-      </Link>
-
-      <div className="flex flex-1 flex-col gap-1 p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-          {part.brand}
-        </p>
-        <Link href={`/p/${part.partNumber}`}>
-          <h3 className="text-base font-semibold text-gray-900 transition-colors hover:text-orange-500">
-            {part.name}
-          </h3>
-        </Link>
-        <p className="text-xs text-gray-500">Part no. {part.partNumber}</p>
+    <article className="group flex flex-col bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow relative">
+      {/* Stock Badge (top-left, aligned like FeaturedParts badge) */}
+      {part.stock && (
         <span
-          className={`mt-1 w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold ${STOCK_STYLES[part.stock]}`}
+          className={`absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded z-10 ${STOCK_STYLES[part.stock]}`}
         >
           {part.stock}
         </span>
+      )}
 
-        <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-xl font-bold text-gray-900">{formatNaira(part.price)}</span>
+      {/* Image Container with Hover Zoom & Link */}
+      <Link
+        href={`/p/${part.partNumber}`}
+        aria-label={`View ${part.name}`}
+        className="bg-gray-10 h-72 flex items-center justify-center p-2 overflow-hidden relative"
+      >
+        <img
+          src={part.image}
+          alt={part.name}
+          className="w-full h-auto max-h-full object-contain transition-transform duration-300 ease-out hover:scale-110 group-hover:scale-105 transform"
+          onError={(e) => (e.target.style.display = "none")}
+        />
+      </Link>
+
+      {/* My Product Card Content */}
+      <div className="flex flex-1 flex-col p-4">
+        <p className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider">
+          {part.brand}
+        </p>
+
+        <Link href={`/p/${part.partNumber}`}>
+          <h3 className="font-semibold text-sm text-gray-900 mt-1 leading-tight line-clamp-2 transition-colors">
+            {part.name}
+          </h3>
+        </Link>
+
+        <p className="text-xs text-gray-400 mt-0.5">Part no. {part.partNumber}</p>
+
+        <div className="mt-auto pt-2">
+          <div className="flex items-baseline gap-2">
+            <p className="font-bold text-lg text-gray-900">{formatNaira(part.price)}</p>
+            {part.oldPrice && (
+              <p className="text-sm text-gray-400 line-through">{formatNaira(part.oldPrice)}</p>
+            )}
+          </div>
+
           <button
             type="button"
             disabled={out}
             onClick={() => onAdd(part)}
             aria-label={`Add ${part.name} to cart`}
-            className="cursor-pointer rounded-lg bg-orange-500 p-2.5 text-white transition-colors hover:bg-orange-600 active:bg-black disabled:cursor-not-allowed disabled:bg-gray-300"
+            className="mt-3 w-full cursor-pointer bg-orange-500 hover:bg-orange-600 active:bg-black disabled:cursor-not-allowed disabled:bg-gray-300 text-white text-sm font-medium py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors"
           >
-            <FiShoppingCart className="h-4 w-4" />
+            <FiShoppingCart className="w-4 h-4" />
+            Add to Cart
           </button>
         </div>
       </div>
