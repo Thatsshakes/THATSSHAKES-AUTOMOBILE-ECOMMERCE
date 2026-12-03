@@ -13,7 +13,7 @@ export default function ProductCard({ part, onAdd }) {
 
   return (
     <article className="group flex flex-col bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow relative">
-      {/* Stock Badge (top-left, aligned like FeaturedParts badge) */}
+      {/* Stock Badge (top-left, to be aligned like FeaturedParts badge to ensure swiftness) */}
       {part.stock && (
         <span
           className={`absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded z-10 ${STOCK_STYLES[part.stock]}`}
