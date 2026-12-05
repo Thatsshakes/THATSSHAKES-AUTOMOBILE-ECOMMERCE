@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const WORD = "ThatsshakesExpress";
+const WORD = "Thatsshakes Express";
 
 export default function FooterWordmark() {
   const rootRef = useRef(null);
@@ -20,7 +20,7 @@ export default function FooterWordmark() {
         duration: 0.9,
         stagger: 0.04,
         ease: "power4.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 95%", once: true },
+        scrollTrigger: { trigger: rootRef.current, start: "top 95%", toggleActions: "restart none restart reset"},
       });
     }, rootRef);
 
@@ -34,12 +34,16 @@ export default function FooterWordmark() {
       aria-hidden="true"
       className="mt-10 h-[10vw] select-none overflow-hidden"
     >
-      <div className="whitespace-nowrap text-center text-[15vw] font-black normal-case leading-[0.8] tracking-[-0.05em] text-orange-500">
-        {WORD.split("").map((letter, i) => (
-          <span key={i} className="wm-letter inline-block">
-            {letter}
+      <div className="whitespace-nowrap text-center text-[11.5vw] font-black normal-case leading-[0.8] tracking-[-0.05em] text-orange-400">
+        {WORD.split("").map((letter, i) =>
+            letter === " "? (
+                <span key={i} className="inline-block w-[0.3em]" />
+            ) : (
+                <span key={i} className="wm-letter inline-block">
+                  {letter}
           </span>
-        ))}
+        )
+    )}
       </div>
     </div>
   );

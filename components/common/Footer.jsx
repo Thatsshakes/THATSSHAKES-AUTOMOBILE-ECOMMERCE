@@ -7,7 +7,7 @@ import FooterWordmark from "./FooterWordmark";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0f172a] text-gray-300 -mt-12">
+    <footer className="bg-[#0f172a] text-gray-300 -mt-12 pb-0">
       {/* Top trust bar */}
       <div className="border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 lg:px-6 py-4 flex flex-col md:flex-row items-center justify-evenly gap-30 text-sm">
