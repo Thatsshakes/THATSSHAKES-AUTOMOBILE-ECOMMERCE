@@ -3,6 +3,7 @@
 
 import { RiTruckLine, RiShieldCheckLine, RiSecurePaymentLine, RiMapPinLine, RiPhoneLine, RiMailLine, RiTwitterXFill } from "react-icons/ri";
 import { FaInstagram, FaFacebook, FaWhatsapp } from "react-icons/fa";
+import FooterWordmark from "./FooterWordmark";
 
 export default function Footer() {
   return (
@@ -115,6 +116,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <FooterWordmark />
     </footer>
   );
 }
