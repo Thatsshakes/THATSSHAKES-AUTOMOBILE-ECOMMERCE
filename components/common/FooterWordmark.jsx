@@ -34,7 +34,7 @@ export default function FooterWordmark() {
       aria-hidden="true"
       className="mt-10 h-[10vw] select-none overflow-hidden"
     >
-      <div className="whitespace-nowrap text-center text-[11.5vw] font-black normal-case leading-[0.8] tracking-[-0.05em] text-orange-400">
+      <div className="whitespace-nowrap text-center text-[11.5vw] font-black normal-case leading-[0.8] tracking-[-0.08em] text-orange-400">
         {WORD.split("").map((letter, i) =>
             letter === " "? (
                 <span key={i} className="inline-block w-[0.3em]" />
